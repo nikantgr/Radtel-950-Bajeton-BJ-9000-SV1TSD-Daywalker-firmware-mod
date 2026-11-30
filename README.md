@@ -15,40 +15,34 @@
 
 ---
 
-## English video: https://youtu.be/elDeHwtF6hM
-## Greek video: https://youtu.be/Fa2s6wXo_v0
-
 # SV1TSD Firmware for the Radtel RT-950 Pro / Bajeton BJ9000
 
-Ultra 02 by SV1TSD builds on official Radtel V0.30 and adds faster memory and VFO scanning. Choose the original dark display or the DayWalker green LCD-style display.
+Ultra 02 by SV1TSD builds on official Radtel V0.30 and adds faster memory and VFO scanning. The DayWalker RedOctober release includes three selectable display themes. Choose Original, DayWalker, or RedOctober on the radio.
 
 🟢 **Want to contribute to the channel?** You can support my work directly at https://www.white-tree.net/donate (100% goes to me), or buy me a coffee at https://www.buymeacoffee.com/SY1EBE ☕
 
 Every bit helps me keep experimenting, building, and sharing! 🙏
 
-## Choose your download
+## Download
 
-Both editions use the same scan procedure and timings.
+| Build | On-radio signature | Firmware file |
+| --- | --- | --- |
+| **Ultra 02 DayWalker RedOctober** | `SV1TSDdw3` | [Download firmware](RT_950Pro_V0.30_261112-SV1TSD-ultra-DayWalker-RedOctober.BTF) |
 
-| Edition | Display | On-radio signature | Firmware file |
-| --- | --- | --- | --- |
-| **Dark 02** | Original factory colours | `SV1TSD-2` | [Download Dark 02](RT_950Pro_V0.30_261112-SV1TSD-ultra-02.BTF) |
-| **DayWalker 02** | Green LCD-style colours with black lettering | `SV1TSDw2` | [Download DayWalker 02](RT_950Pro_V0.30_261112-SV1TSD-ultra-DayWalker-02.BTF) |
-
-These files are based on **RT_950Pro_V0.30_261112.BTF**. Verify the exact model and hardware revision of your radio before installing. Compatibility with other RT-950 variants, Radioddity Trivox, and other rebrands has not been verified.
+This build is based on **RT_950Pro_V0.30_261112.BTF**. Verify the exact model and hardware revision of your radio before installing. Compatibility with other RT-950 variants, Radioddity Trivox, and other rebrands has not been verified.
 
 ## What changed
 
 - Faster scanning through saved memories, with an early signal-strength check to reduce time spent on quiet channels.
 - Faster VFO scanning, with approximately 30 ms of programmed waiting per frequency step.
 - Memory scanning at SQL 0 also uses the early signal-strength check.
-- DayWalker adds a green LCD-style palette, black lettering, lighter active A/B/C and menu selections, darker spectrum indicators, a black spectrum trace, and darker FM broadcast signal bars and antenna icon.
+- This release adds a theme selector. All three themes use the existing Ultra 02 scan procedure and timings.
 
 ### Scan speed comparison
 
 A millisecond is one thousandth of a second. The times below describe the programmed wait at each channel or frequency after the receiver is ready. Tuning, processing, and pauses on signals add to the time you observe.
 
-| Scan situation | Original V0.30 scan timing | Ultra 02, both editions |
+| Scan situation | Original V0.30 scan timing | Ultra 02, all themes |
 | --- | --- | --- |
 | Saved memory, clearly low signal strength | Coarse two-count timer, approximately 100–200 ms | About **10 ms** before the next scan decision |
 | Saved memory, borderline or strong signal | Same coarse timer | **10 ms** initial check plus **10 ms** more, about **20 ms total** |
@@ -72,22 +66,21 @@ With **SQL 0**, a memory with clearly low signal strength is skipped after the e
 
 Strong interference can pass the signal-strength check. Weak or short transmissions can be missed with faster scanning. If the receiver-ready check times out, the scanner uses the full delay for that mode after the timeout.
 
-### DayWalker display
+### Display themes
 
-| Screen element | Dark 02 | DayWalker 02 |
-| --- | --- | --- |
-| General appearance | Factory dark theme | Classic green LCD-style theme |
-| Main lettering | Factory colours | Black |
-| Selected A/B/C bank and menu row | Factory highlight | Lighter green highlight |
-| Spectrum RSSI indicators | Factory colours | Dark green |
-| Spectrum trace | Factory colours | Black |
-| FM broadcast signal bars and antenna | Factory colours | Black |
+On the radio, open **Setting → 11 Select theme**. Choose a theme and press **OK**. The radio remembers your selection when you restart it.
+
+| Theme | Display |
+| --- | --- |
+| **Original** | Factory dark palette and selection colours |
+| **DayWalker** | Classic green LCD-style palette with black lettering, lighter active A/B/C and menu selections, darker spectrum RSSI indicators, a black spectrum trace, and black FM broadcast signal bars and antenna icon |
+| **RedOctober** | Black background with bright red for the active VFO and selected menu items, darker red for inactive text and icons, and a red boot splash |
 
 ## Installation
 
 **BEFORE INSTALLING: Back up your channels and settings. Make sure the battery is sufficiently charged. Verify the firmware version and hardware version shown by the radio. Keep a known-good official firmware file and the recovery instructions for your unit available.**
 
-1. Choose the Dark 02 or DayWalker 02 file for your compatible RT-950 Pro / BJ9000.
+1. Download the DayWalker RedOctober firmware for your compatible RT-950 Pro / BJ9000.
 2. Connect the radio to your Windows PC using its programming cable. Close other programs using the cable.
 3. Open the RT-950 updater, select the cable's COM port, and load your chosen BTF file.
 4. Follow the updater and radio manufacturer's procedure for entering update mode and starting the transfer.
@@ -102,13 +95,11 @@ If the radio fails to boot, use its documented recovery flash procedure with the
 
 ## Verification and test status
 
-Both V0.30 images passed offline file verification and simulated scan checks. Each retains the original V0.30 file size. Boot, display appearance, and on-air behavior of these V0.30 builds still require confirmation on a physical radio. Earlier V0.29 test results do not establish V0.30 hardware compatibility.
+The combined V0.30 image passed offline file verification and emulated checks for theme selection, theme retention, and startup drawing. It retains the original V0.30 file size and the existing Ultra 02 scan code. Earlier V0.29 test results do not establish V0.30 hardware compatibility.
 
-| Edition | Size | SHA-256 |
+| Build | Size | SHA-256 |
 | --- | --- | --- |
-| Dark 02 | 394,216 bytes | `c70b263e0638aad3b8eb4a1ab4cfd3df6d9c1122a9571c599a09a35b1a15b836` |
-| DayWalker 02 | 394,216 bytes | `5ec36784fb0f83b903d481a68c1d52f4b53dc3b6724077c4b5b01b3f7f0700f7` |
-
+| Ultra 02 DayWalker RedOctober | 394,216 bytes | `1cb0e60bf0d17dd1ae89ee44b84b39dff3e1c6c2f1f160df2ab064abe271e86d` |
 
 ## Copyright and Licensing
 

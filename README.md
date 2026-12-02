@@ -15,7 +15,7 @@
 
 ---
 
-# SV1TSD Firmware for the Radtel RT-950 Pro / Bajeton BJ9000
+# SV1TSD Firmware for the Radtel RT-950 Pro / Bajeton BJ9000 / Radioddity Trivox
 
 Ultra 02 by SV1TSD builds on official Radtel V0.30 and adds faster memory and VFO scanning. DayWalker RedOctober offers three selectable display themes. The Stealth build adds a fourth theme for keeping the keypad lights and top status LED off.
 
@@ -27,17 +27,22 @@ Every bit helps me keep experimenting, building, and sharing! 🙏
 
 | Build | On-radio signature | Firmware file |
 | --- | --- | --- |
-| **Ultra 02 DayWalker RedOctober** | `SV1TSDdw3` | [Download firmware](RT_950Pro_V0.30_261112-SV1TSD-ultra-DayWalker-RedOctober.BTF) |
-| **Ultra 02 DayWalker RedOctober Stealth** | `SV1TSDdw4` | [Download Stealth firmware](RT_950Pro_V0.30_261112-SV1TSD-ultra-DayWalker-RedOctober-Stealth.BTF) |
+| **Ultra 02 DayWalker RedOctober** | `SV1TSD003` | [`RT_950Pro_V0.30_261112-SV1TSD003-U-DW-RO.BTF`](RT_950Pro_V0.30_261112-SV1TSD003-U-DW-RO.BTF) |
+| **Ultra 02 DayWalker RedOctober Stealth** | `SV1TSD004` | [`RT_950Pro_V0.30_261112-SV1TSD004-U-DW-RO-S.BTF`](RT_950Pro_V0.30_261112-SV1TSD004-U-DW-RO-S.BTF) |
+| **Ultra 02 DayWalker RedOctober Stealth AGC2 (test)** | `SV1TSD005` | [`RT_950Pro_V0.30_261112-SV1TSD005-U-DW-RO-S-AGC2.BTF`](RT_950Pro_V0.30_261112-SV1TSD005-U-DW-RO-S-AGC2.BTF) |
 
-Both builds are based on **RT_950Pro_V0.30_261112.BTF**. Verify the exact model and hardware revision of your radio before installing. Compatibility with other RT-950 variants, Radioddity Trivox, and other rebrands has not been verified.
+All three builds are based on **RT_950Pro_V0.30_261112.BTF**. Verify the exact model and hardware revision of your radio before installing. Compatibility with other RT-950 variants, Radioddity Trivox, and other rebrands has not been verified.
 
 ## What changed
 
 - Faster scanning through saved memories, with an early signal-strength check to reduce time spent on quiet channels.
 - Faster VFO scanning, with approximately 30 ms of programmed waiting per frequency step.
 - Memory scanning at SQL 0 also uses the early signal-strength check.
-- Both builds use the existing Ultra 02 scan procedure and timings across all themes.
+- All three builds use the existing Ultra 02 scan procedure and timings across all themes.
+
+### AGC2 airband AM test
+
+AGC2 is an optional Stealth test build aimed at improving weak airband AM reception.
 
 ### Scan speed comparison
 
@@ -76,11 +81,11 @@ On the radio, open **Setting → 11 Select theme**. Choose a theme and press **O
 | **Original** | Factory dark palette and selection colours |
 | **DayWalker** | Classic green LCD-style palette with black lettering, lighter active A/B/C and menu selections, darker spectrum RSSI indicators, a black spectrum trace, and black FM broadcast signal bars and antenna icon |
 | **RedOctober** | Black background with bright red for the active VFO and selected menu items, darker red for inactive text and icons, and a red boot splash |
-| **RedOctober Stealth** (Stealth build only) | Same colours and LCD backlight timing as RedOctober, with the keypad lights and both colours of the top status LED off |
+| **RedOctober Stealth** (both Stealth builds) | Same colours and LCD backlight timing as RedOctober, with the keypad lights and both colours of the top status LED off |
 
 ### RedOctober Stealth
 
-In the Stealth build, choose **Setting → 11 Select theme → 4 RedOctober Stealth**. This option uses the RedOctober colours and normal LCD backlight timing. It keeps the keypad backlight and both colours of the top status LED off while the firmware is running. The radio remembers the theme after a restart.
+In either Stealth build, choose **Setting → 11 Select theme → 4 RedOctober Stealth**. This option uses the RedOctober colours and normal LCD backlight timing. It keeps the keypad backlight and both colours of the top status LED off while the firmware is running. The radio remembers the theme after a restart.
 
 Choose **Original**, **DayWalker**, or **RedOctober** to restore normal lighting. The keypad lights and status LED resume on their next normal trigger.
 
@@ -88,7 +93,7 @@ Choose **Original**, **DayWalker**, or **RedOctober** to restore normal lighting
 
 **BEFORE INSTALLING: Back up your channels and settings. Make sure the battery is sufficiently charged. Verify the firmware version and hardware version shown by the radio. Keep a known-good official firmware file and the recovery instructions for your unit available.**
 
-1. Download the RedOctober or RedOctober Stealth firmware for your compatible RT-950 Pro / BJ9000.
+1. Download your chosen build for your compatible RT-950 Pro / BJ9000.
 2. Connect the radio to your Windows PC using its programming cable. Close other programs using the cable.
 3. Open the RT-950 updater, select the cable's COM port, and load your chosen BTF file.
 4. Follow the updater and radio manufacturer's procedure for entering update mode and starting the transfer.
@@ -103,12 +108,13 @@ If the radio fails to boot, use its documented recovery flash procedure with the
 
 ## Verification and test status
 
-Both files passed offline verification and emulated checks for theme selection, theme retention, and startup drawing. The Stealth build also passed emulated checks for keypad and status LED control. Both retain the original V0.30 file size and the existing Ultra 02 scan code. Earlier V0.29 test results do not establish V0.30 hardware compatibility.
+The RedOctober and RedOctober Stealth releases passed offline verification and emulated checks for theme selection, theme retention, and startup drawing. The Stealth build also passed emulated checks for keypad and status LED control. All three builds retain the original V0.30 file size and the existing Ultra 02 scan code. Earlier V0.29 test results do not establish V0.30 hardware compatibility.
 
 | Build | Size | SHA-256 |
 | --- | --- | --- |
-| Ultra 02 DayWalker RedOctober | 394,216 bytes | `1cb0e60bf0d17dd1ae89ee44b84b39dff3e1c6c2f1f160df2ab064abe271e86d` |
-| Ultra 02 DayWalker RedOctober Stealth | 394,216 bytes | `39525590b84e9970d7c8774070fa0c2d13f3480dee1f032e0804b4561a7b4a0a` |
+| Ultra 02 DayWalker RedOctober | 394,216 bytes | `61d27f5cc11a01e99e257b74718474b0b1221cd7ab5d58d1b4ff81e0fd854d96` |
+| Ultra 02 DayWalker RedOctober Stealth | 394,216 bytes | `bd0b75ec29bd323caf7f35ecc8d98b8259fc5ca6c8080c48423f6710777d9751` |
+| Ultra 02 DayWalker RedOctober Stealth AGC2 (test) | 394,216 bytes | `fc7ac9db1f4f2f9916b904553ca74fa2d2ff41979e91d5fa93d2b895898501de` |
 
 ## Copyright and Licensing
 

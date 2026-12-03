@@ -19,8 +19,10 @@
 
 ### v006 · SV1TSD006
 
-- Added battery percentage to the top of the display.
-- Added a receive signal meter that keeps one shaded bar at the recent peak for three seconds as the signal drops. The bar matches the selected theme.
+- Added a battery percentage to the top bar, with bold digits and a standard-weight percent sign.
+- Added a shaded bar that marks the recent receive signal peak for three seconds. Its colour matches the selected theme.
+- Added a bold squelch readout in the clock area when GPS time is unavailable.
+- Added a bold up or down arrow on the row being scanned. APRS and SCR indicators take priority when shown on that row.
 
 ### v005 · SV1TSD005
 
@@ -44,7 +46,7 @@
 
 # SV1TSD Firmware for the Radtel RT-950 Pro / Bajeton BJ9000 / Radioddity Trivox
 
-Ultra 02 by SV1TSD builds on official Radtel V0.30 and adds faster memory and VFO scanning. DayWalker RedOctober offers three selectable display themes. The Stealth builds add a fourth theme for keeping the keypad lights and top status LED off. The latest release, **SV1TSD006**, adds a battery percentage and a receive signal peak indicator.
+Ultra 02 by SV1TSD builds on official Radtel V0.30 and adds faster memory and VFO scanning. DayWalker RedOctober offers three selectable display themes. The Stealth builds add a fourth theme for keeping the keypad lights and top status LED off. The latest release, **SV1TSD006**, adds a battery percentage, a receive signal peak indicator, a squelch readout, and a scan direction arrow.
 
 🟢 **Want to contribute to the channel?** You can support my work directly at https://www.white-tree.net/donate (100% goes to me), or buy me a coffee at https://www.buymeacoffee.com/SY1EBE ☕
 
@@ -54,7 +56,7 @@ Every bit helps me keep experimenting, building, and sharing! 🙏
 
 | Build | On-radio signature | Firmware file |
 | --- | --- | --- |
-| **Ultra 02 DayWalker RedOctober Stealth AGC2 + Battery % and RSSI Peak** | `SV1TSD006` | [`RT_950Pro_V0.30_261112-SV1TSD006-U-DW-RO-S-AGC2-B-P.BTF`](RT_950Pro_V0.30_261112-SV1TSD006-U-DW-RO-S-AGC2-B-P.BTF) |
+| **Ultra 02 DayWalker RedOctober Stealth AGC2 (v006)** | `SV1TSD006` | [`RT_950Pro_V0.30_261112-SV1TSD006-U-DW-RO-S-AGC2-B-P-SS.BTF`](RT_950Pro_V0.30_261112-SV1TSD006-U-DW-RO-S-AGC2-B-P-SS.BTF) |
 | **Ultra 02 DayWalker RedOctober Stealth AGC2 (test)** | `SV1TSD005` | [`RT_950Pro_V0.30_261112-SV1TSD005-U-DW-RO-S-AGC2.BTF`](RT_950Pro_V0.30_261112-SV1TSD005-U-DW-RO-S-AGC2.BTF) |
 | **Ultra 02 DayWalker RedOctober Stealth** | `SV1TSD004` | [`RT_950Pro_V0.30_261112-SV1TSD004-U-DW-RO-S.BTF`](RT_950Pro_V0.30_261112-SV1TSD004-U-DW-RO-S.BTF) |
 | **Ultra 02 DayWalker RedOctober** | `SV1TSD003` | [`RT_950Pro_V0.30_261112-SV1TSD003-U-DW-RO.BTF`](RT_950Pro_V0.30_261112-SV1TSD003-U-DW-RO.BTF) |
@@ -72,9 +74,12 @@ All four builds are based on **RT_950Pro_V0.30_261112.BTF**. Verify the exact mo
 
 v005 introduced AGC2 as an optional test aimed at improving weak airband AM reception. v006 includes the same airband changes.
 
-### Battery percentage and receive signal peak
+### v006 display additions
 
-In **v006**, the battery percentage appears in the top bar. When the signal drops during reception, one shaded rectangle stays at the strongest recent point on the RSSI meter for about **3 seconds**. The rectangle uses the selected theme’s gray or inactive colour. The live bars continue to show the current signal.
+- **Battery percentage** appears in the top bar. The digits are bold and the percent sign uses the original weight.
+- **Receive signal peak** leaves one shaded rectangle at the strongest recent point on the RSSI meter for about **3 seconds** as the signal drops. The live bars continue to show the current signal.
+- **Squelch level** appears as **SQL 3**, **SQL 0**, or the selected level in the top-left clock area. GPS time takes over when available.
+- **Scan direction** appears as a bold up or down arrow at the right of the active scan row in memory and VFO scanning. When APRS or SCR is shown on that row, its indicator takes priority.
 
 ### Scan speed comparison
 
@@ -140,11 +145,11 @@ If the radio fails to boot, use its documented recovery flash procedure with the
 
 ## Verification and test status
 
-The RedOctober and RedOctober Stealth releases passed offline verification and emulated checks for theme selection, theme retention, and startup drawing. The Stealth build also passed emulated checks for keypad and status LED control. All four builds retain the original V0.30 file size and the existing Ultra 02 scan code. v006 passed emulated tests for the battery display and the three-second signal peak hold. A byte-for-byte comparison with v005 found changes only in the battery and signal displays and the About signature. The final v006 image has yet to be tested on a radio. Earlier V0.29 test results do not establish V0.30 hardware compatibility.
+The RedOctober and RedOctober Stealth releases passed offline verification and emulated checks for theme selection, theme retention, and startup drawing. The Stealth build also passed emulated checks for keypad and status LED control. All four builds retain the original V0.30 file size and the existing Ultra 02 scan code. v006 passed offline byte checks and emulated tests for the battery percentage, three-second signal peak hold, squelch readout, scan arrow, and update handshake. Compared with v005, the changes are limited to these display features and the About signature. The physical updater and programming cable were outside the scope of these checks. Earlier V0.29 test results do not establish V0.30 hardware compatibility.
 
 | Build | Size | SHA-256 |
 | --- | --- | --- |
-| Ultra 02 DayWalker RedOctober Stealth AGC2 + Battery % and RSSI Peak | 394,216 bytes | `a44b95dda542b7ecae6219c8e3bcd4853793e4bd3b1a81db72599e17bea65dc1` |
+| Ultra 02 DayWalker RedOctober Stealth AGC2 (v006) | 394,216 bytes | `8f55a8564bf77619ff3f3d75b630922e3af7c97dd6987262f429e8a3b5ae54ea` |
 | Ultra 02 DayWalker RedOctober Stealth AGC2 (test) | 394,216 bytes | `fc7ac9db1f4f2f9916b904553ca74fa2d2ff41979e91d5fa93d2b895898501de` |
 | Ultra 02 DayWalker RedOctober Stealth | 394,216 bytes | `bd0b75ec29bd323caf7f35ecc8d98b8259fc5ca6c8080c48423f6710777d9751` |
 | Ultra 02 DayWalker RedOctober | 394,216 bytes | `61d27f5cc11a01e99e257b74718474b0b1221cd7ab5d58d1b4ff81e0fd854d96` |
